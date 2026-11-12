@@ -74,9 +74,10 @@ public class Scheduler extends BaseBasicEntity<Scheduler> {
     @Column(name = "output_file_extension", length = 10)
     private String outputFileExtension;
 
+    /** O dia do mês: 1 a 31, -1 todo dia, 0 o último dia do mês (o scheduler-service o reconhece). */
     @Column(name = "run_month_day_at", nullable = false, length = 2)
     @ColumnDefault("1")
-    @Check(constraints = "(run_month_day_at BETWEEN 1 AND 31 OR run_month_day_at = -1)")
+    @Check(constraints = "(run_month_day_at BETWEEN 0 AND 31 OR run_month_day_at = -1)")
     @Min(-1)
     @Max(31)
     private Integer runMonthDayAt = 1;
