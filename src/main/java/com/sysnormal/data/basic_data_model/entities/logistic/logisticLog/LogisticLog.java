@@ -8,6 +8,7 @@ import lombok.Setter;
 import org.hibernate.annotations.ColumnDefault;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 /**
  * Entity class
@@ -51,6 +52,14 @@ public class LogisticLog extends BaseBasicEntity<LogisticLog> {
 
     @Column(name = "notes", length = Integer.MAX_VALUE)
     private String notes;
+
+    /**
+     * Quando aconteceu, pelo relógio do aparelho. O {@code created_at} é a chegada ao
+     * servidor, que pode ser horas depois quando o motorista fica sem sinal. Nulo nos
+     * logs gravados antes de 2026-11 e nos que vêm do OIIS/server.
+     */
+    @Column(name = "occurred_at")
+    private LocalDateTime occurredAt;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "table_ref_id", insertable = false, updatable = false)
