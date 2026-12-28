@@ -52,6 +52,7 @@ public class Parameter extends BaseBasicEntity<Parameter> {
     public static final long APPS_DELIVERY_MUST_CAPTURE_SIGNATURE_ID	= 4;
     public static final long APPS_DELIVERY_MUST_CAPTURE_SIGNATURE_BY_INVOICE_ID	= 5;
     public static final long APPS_DELIVERY_ONLY_ONE_DELIVERY_RUNNING_ID = 6;
+    public static final long APPS_DELIVERY_RETURN_TO_WINTHOR_ID = 12;
     public static final long WINTHOR_INTEGRATION_NCM_CONSIDER_EXCEPTION_NULL_IF_NOT_EXISTS_ID = 10;
     public static final long LOOP_RECURSION_LIMIT_ID = 1000;
     public static final long LOOP_RECURSION_INTERVAL_ID = 1001;
